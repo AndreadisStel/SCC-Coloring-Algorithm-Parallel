@@ -244,7 +244,7 @@ void *pred_scc(void* id){
     int my_start, my_end, start, end, ids;
     my_start = my_id * iterations;
     my_end = (my_id + 1) * iterations;
-    if(my_id = NUM_THREADS - 1) my_end = csc.nodes;
+    if(my_id == NUM_THREADS - 1) my_end = csc.nodes;
     for(int i = my_start; i < my_end; i++){
         if(queue[i] == true){
             queue[i] = false;
@@ -281,7 +281,7 @@ void *coloring(void* id){
     int my_start, my_end, start, end, min, index;
     my_start = my_id * iterations;
     my_end = (my_id + 1) * iterations;
-    if(my_id = NUM_THREADS - 1) my_end = csc.nodes;
+    if(my_id == NUM_THREADS - 1) my_end = csc.nodes;
     for(int i = my_start; i < my_end; i++){
         start = csc.pointers[i];
         end = csc.pointers[i + 1];
